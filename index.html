@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANZ-UL-ULOOM | Global Digital University & Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: radial-gradient(circle at 50% 34%, rgba(235, 206, 162, 0.42) 0%, rgba(138, 62, 76, 0.72) 34%, rgba(56, 12, 24, 0.97) 72%, #21050c 100%);
+      --header-bg: rgba(30, 6, 13, 0.88);
+      --panel-bg: rgba(32, 7, 15, 0.94);
+      --gold: #d4af37;
+      --gold-bright: #f7e39c;
+      --gold-dark: #8c6614;
+      --glass-front: rgba(252, 246, 235, 0.97);
+      --glass-back: rgba(245, 234, 214, 0.84);
+      --text-main: #fdf8ef;
+      --text-muted: #e5d2b0;
+      --ink-dark: #261216;
+      --card-surface: rgba(58, 14, 26, 0.85);
+    }
+
+    body.day-mode {
+      --bg-main: radial-gradient(circle at 50% 28%, #fffdf8 0%, #f5ebd6 48%, #e6d3b3 100%);
+      --header-bg: rgba(252, 246, 235, 0.94);
+      --panel-bg: rgba(255, 251, 242, 0.97);
+      --gold: #b88c22;
+      --gold-bright: #7a5408;
+      --gold-dark: #6e4a05;
+      --glass-front: rgba(255, 255, 255, 0.98);
+      --glass-back: rgba(250, 241, 224, 0.88);
+      --text-main: #261216;
+      --text-muted: #593e43;
+      --card-surface: rgba(245, 233, 210, 0.92);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      height: 100vh;
+      max-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+      transition: background 0.45s ease, color 0.45s ease;
+    }
+    @media (max-width: 960px) {
+      body { height: auto; max-height: none; overflow-y: auto; }
+    }
+
+    /* Ambient Islamic Mehrab Glow & Floating Gold Dust */
+    .mehrab-aura {
+      position: fixed;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 540px;
+      height: 440px;
+      border-radius: 50% 50% 12px 12px;
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      background: radial-gradient(ellipse at center, rgba(247, 227, 156, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: breatheAura 6s ease-in-out infinite;
+    }
+    @keyframes breatheAura {
+      0%, 100% { opacity: 0.65; transform: translateX(-50%) scale(0.98); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.03); }
+    }
+
+    header {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 22px;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.42);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-seal {
+      width: 36px; height: 36px; border-radius: 9px;
+      border: 1.5px solid var(--gold);
+      display: grid; place-items: center;
+      font-family: 'Amiri', serif; font-size: 1.35rem; color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.16);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+    }
+    .brand-title h1 {
+      font-family: 'Cinzel', serif; font-size: 1.05rem; letter-spacing: 1.8px;
+      color: var(--gold-bright); line-height: 1.1;
+    }
+    .brand-title span { font-size: 0.65rem; color: var(--text-muted); display: block; }
+
+    .tools-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tool-pill {
+      background: var(--card-surface);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      color: var(--text-main);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.22s ease;
+    }
+    .tool-pill:hover {
+      background: var(--gold);
+      color: #240910;
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .search-box { position: relative; min-width: 225px; }
+    .search-box input {
+      width: 100%;
+      padding: 6px 12px 6px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      outline: none;
+    }
+    .search-box span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 0.76rem; color: var(--gold-bright); }
+
+    main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 18px 12px;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .wisdom-ribbon {
+      background: var(--panel-bg);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 999px;
+      padding: 5px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.74rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .wisdom-ribbon .ar { font-family: 'Amiri', serif; font-size: 0.98rem; color: var(--gold-bright); }
+    .ribbon-btn {
+      background: none; border: none; color: var(--gold-bright);
+      text-decoration: underline; cursor: pointer; font-size: 0.68rem; font-weight: 700;
+    }
+
+    /* 3D SILKY-SMOOTH INERTIA ORBIT */
+    #orbit-stage-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbital-ring-svg {
+      position: absolute;
+      width: 92%;
+      max-width: 1080px;
+      height: 255px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .orbit-arena {
+      position: relative;
+      width: 100%;
+      max-width: 1140px;
+      height: 305px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .orbit-arena:active { cursor: grabbing; }
+
+    .medallion {
+      position: absolute;
+      border-radius: 50%;
+      width: 268px;
+      height: 268px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      cursor: pointer;
+      will-change: transform, opacity;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, var(--glass-front) 66%, #e5d2b0 100%);
+      border: 3.5px solid var(--gold);
+      box-shadow:
+        0 0 0 6px rgba(212, 175, 55, 0.22),
+        0 20px 44px rgba(28, 5, 11, 0.48),
+        inset 0 0 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .medallion.is-front {
+      box-shadow:
+        0 0 0 8px rgba(247, 227, 156, 0.34),
+        0 26px 56px rgba(28, 5, 11, 0.62),
+        inset 0 0 26px rgba(212, 175, 55, 0.42);
+    }
+
+    .med-icon { font-size: 1.75rem; margin-bottom: 2px; }
+    .med-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .med-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.22;
+      max-width: 210px;
+    }
+    .med-cta {
+      margin-top: 9px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #fdf8ef;
+      background: linear-gradient(135deg, #591625, #3b0d18);
+      border: 1px solid var(--gold);
+      padding: 5px 13px;
+      border-radius: 999px;
+      transition: opacity 0.25s ease;
+    }
+
+    .orbit-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 25;
+    }
+    .nav-arrow {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--panel-bg); border: 1.5px solid var(--gold);
+      color: var(--gold-bright); font-size: 1.1rem; font-weight: 700;
+      cursor: pointer; display: grid; place-items: center; transition: 0.2s;
+    }
+    .nav-arrow:hover { background: var(--gold); color: #260911; transform: scale(1.08); }
+    .orbit-hint {
+      font-size: 0.72rem; font-weight: 600; color: var(--text-main);
+      background: var(--panel-bg); padding: 5px 14px; border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+    }
+
+    /* BOTTOM FEATURE DOCK */
+    .feature-dock {
+      width: 100%;
+      max-width: 1080px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(212, 175, 55, 0.58);
+      border-radius: 16px;
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      z-index: 25;
+    }
+    @media (max-width: 820px) { .feature-dock { grid-template-columns: repeat(2, 1fr); } }
+
+    .dock-card {
+      background: var(--card-surface);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 11px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dock-card:hover {
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.22);
+    }
+    .dock-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      display: grid; place-items: center; font-size: 1.05rem; flex-shrink: 0;
+    }
+    .dock-info strong { display: block; font-size: 0.76rem; color: var(--gold-bright); line-height: 1.15; }
+    .dock-info span { display: block; font-size: 0.64rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* BOOK & LESSON READER WORKSPACE */
+    #explorer-view {
+      display: none;
+      width: 100%;
+      max-width: 1240px;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 77vh;
+      overflow-y: auto;
+      padding: 4px;
+      user-select: text;
+    }
+    .explorer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-bg);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 9px 15px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .breadcrumbs { font-size: 0.82rem; display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+    .crumb { color: var(--gold-bright); cursor: pointer; font-weight: 700; }
+    .crumb:hover { text-decoration: underline; }
+
+    .workspace-split {
+      display: grid;
+      grid-template-columns: 1fr 305px;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .workspace-split { grid-template-columns: 1fr; } }
+
+    .sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
+    .sub-card {
+      background: var(--panel-bg);
+      border: 1px solid rgba(212, 175, 55, 0.44);
+      border-radius: 12px;
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .sub-card:hover { border-color: var(--gold-bright); transform: translateY(-2px); }
+    .sub-card h3 { color: var(--gold-bright); font-size: 0.94rem; margin-bottom: 5px; }
+    .sub-card p { color: var(--text-muted); font-size: 0.77rem; line-height: 1.48; }
+    .badge-ref {
+      display: inline-block; margin-top: 8px; font-size: 0.65rem; padding: 2px 8px;
+      border-radius: 99px; background: rgba(212,175,55,0.16); color: var(--gold-bright); border: 1px solid rgba(212,175,55,0.35);
+    }
+
+    .reader-box {
+      background: var(--panel-bg);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 20px;
+      line-height: 1.68;
+      font-size: 0.86rem;
+    }
+    .reader-box h2 { font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.12rem; margin-bottom: 8px; }
+
+    .lesson-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px; border-bottom: 1px solid rgba(212,175,55,0.28); padding-bottom: 10px; }
+    .lesson-tab {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.4); color: var(--text-main);
+      padding: 5px 11px; border-radius: 8px; font-size: 0.74rem; cursor: pointer; font-weight: 600;
+    }
+    .lesson-tab.active { background: var(--gold); color: #240910; border-color: var(--gold-bright); }
+
+    .lesson-article {
+      background: rgba(0,0,0,0.22); border: 1px solid rgba(212,175,55,0.3); border-radius: 11px; padding: 15px 17px;
+    }
+    .lesson-article h3 { color: var(--gold-bright); font-size: 0.98rem; margin-bottom: 8px; }
+    .lesson-article p { margin-bottom: 9px; font-size: 0.84rem; }
+    .lesson-box-takeaway {
+      margin-top: 10px; padding: 9px 12px; border-left: 3px solid var(--gold);
+      background: rgba(212,175,55,0.12); border-radius: 6px; font-size: 0.79rem;
+    }
+
+    .katib-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      position: sticky;
+      top: 0;
+    }
+    .katib-panel h4 { color: var(--gold-bright); font-size: 0.84rem; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .katib-panel textarea {
+      width: 100%; height: 170px; border-radius: 9px; border: 1px solid rgba(212,175,55,0.45);
+      background: rgba(0,0,0,0.22); color: var(--text-main); padding: 9px; font-size: 0.78rem;
+      resize: vertical; outline: none; font-family: inherit;
+    }
+
+    .arabic-block {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      text-align: right;
+      direction: rtl;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 11px 15px;
+      border-radius: 10px;
+      border-right: 3px solid var(--gold);
+      margin: 9px 0;
+      color: var(--gold-bright);
+    }
+    .ar-word { cursor: pointer; padding: 0 3px; border-radius: 4px; transition: 0.15s; }
+    .ar-word:hover { background: rgba(212, 175, 55, 0.28); text-decoration: underline; }
+    .lughat-box {
+      background: rgba(212, 175, 55, 0.14); border: 1px solid var(--gold);
+      border-radius: 9px; padding: 8px 12px; margin-bottom: 10px; font-size: 0.78rem;
+    }
+
+    .sanad-tree { margin-top: 10px; padding-left: 15px; border-left: 2px dashed var(--gold); }
+    .sanad-node { position: relative; padding: 3px 0 3px 11px; font-size: 0.78rem; }
+    .sanad-node::before { content: "◆"; position: absolute; left: -21px; color: var(--gold-bright); font-size: 0.68rem; }
+
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    @media (max-width: 720px) { .lab-grid { grid-template-columns: 1fr; } }
+    .breadboard {
+      background: #142b24; border: 2px solid var(--gold); border-radius: 11px;
+      padding: 14px; text-align: center; color: #e8fff6;
+    }
+    .led-bulb {
+      width: 34px; height: 34px; border-radius: 50%; margin: 8px auto;
+      background: #3b1d1d; border: 2px solid #888; transition: 0.25s;
+    }
+    .led-bulb.on { background: #ffdf4d; box-shadow: 0 0 24px #ffdf4d, 0 0 45px #ff9900; border-color: #fff; }
+    .code-sim {
+      width: 100%; height: 115px; background: #14080c; color: #f7e39c; font-family: monospace;
+      font-size: 0.76rem; padding: 9px; border-radius: 8px; border: 1px solid var(--gold);
+    }
+
+    .progress-wrap { background: rgba(0,0,0,0.35); height: 8px; border-radius: 99px; overflow: hidden; margin: 8px 0 12px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #d4af37, #f7e39c); width: 0%; transition: width 0.3s; }
+    .check-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 11px;
+      background: rgba(255,255,255,0.06); border-radius: 8px; margin-bottom: 6px; cursor: pointer; font-size: 0.8rem;
+    }
+    .check-item input { accent-color: var(--gold); width: 15px; height: 15px; }
+
+    .quiz-opt {
+      display: block; width: 100%; text-align: left; padding: 8px 13px; margin: 5px 0;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 9px; color: var(--text-main); cursor: pointer; font-size: 0.8rem;
+    }
+    .quiz-opt:hover { border-color: var(--gold-bright); }
+    .cert-frame {
+      border: 3px double var(--gold); padding: 20px; border-radius: 14px; text-align: center;
+      background: radial-gradient(circle, rgba(212,175,55,0.18), transparent); margin-top: 12px;
+    }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(18, 3, 7, 0.82);
+      z-index: 70; place-items: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--panel-bg); border: 1.5px solid var(--gold); border-radius: 16px;
+      max-width: 560px; width: 100%; max-height: 84vh; overflow-y: auto; padding: 18px 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85); color: var(--text-main);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid rgba(212,175,55,0.3); padding-bottom: 8px; }
+    .close-btn { background: none; border: none; color: var(--gold-bright); font-size: 1.2rem; cursor: pointer; }
+    .flashcard {
+      border: 1px solid var(--gold); border-radius: 12px; padding: 24px 16px; text-align: center;
+      background: var(--card-surface); cursor: pointer; min-height: 125px; display: grid; place-items: center; margin: 10px 0;
+    }
+
+    .audio-bar {
+      display: none; position: fixed; bottom: 76px; right: 16px; z-index: 55;
+      background: var(--panel-bg); border: 1px solid var(--gold); border-radius: 999px;
+      padding: 6px 14px; align-items: center; gap: 8px; font-size: 0.74rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; height: auto !important; overflow: visible !important; }
+      header, .wisdom-ribbon, #orbit-stage-wrap, .feature-dock, .explorer-bar, .katib-panel, .audio-bar, button { display: none !important; }
+      #explorer-view { display: block !important; max-height: none !important; }
+      .workspace-split { display: block !important; }
+      .reader-box, .cert-frame { background: #fff !important; color: #000 !important; border: 2px solid #000 !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="mehrab-aura"></div>
+
+<header>
+  <div class="brand" onclick="goHome()">
+    <div class="brand-seal">ك</div>
+    <div class="brand-title">
+      <h1>KANZ-UL-ULOOM</h1>
+      <span id="subBrandText">Global Digital University &amp; Sanctuary</span>
+    </div>
+  </div>
+
+  <div class="tools-group">
+    <button class="tool-pill" onclick="openModal('hidayahModal')">✨ Hidayah AI</button>
+    <button class="tool-pill" onclick="openModal('moodModal')">💚 Mood Ayah</button>
+    <button class="tool-pill" onclick="openModal('soundModal')">🎧 Quran Audio</button>
+    <button class="tool-pill" onclick="toggleLang()" id="langBtn">🌐 اردو / EN</button>
+    <button class="tool-pill" onclick="toggleTheme()" id="themeBtn">☀️ Day / Night</button>
+    <button class="tool-pill" onclick="resumeLastLesson()" title="Continue where you left off">🔖 Resume Lesson</button>
+  </div>
+
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="globalSearch" placeholder="Ctrl+K Search (Sabaq, Arduino, Bukhari)..." oninput="handleSearch(this.value)" />
+  </div>
+</header>
+
+<main>
+  <div class="wisdom-ribbon">
+    <span id="wisdom-text"><span class="ar">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span> — Seeking knowledge is an obligation upon every Muslim.</span>
+    <button class="ribbon-btn" onclick="nextWisdom()">Next ↻</button>
+    <span style="opacity:0.4;">|</span>
+    <span>Rank: <strong id="scholarRankBadge" style="color:var(--gold-bright);">Talib-ul-Ilm</strong> • Tasks: <strong id="topTaskBadge" style="color:var(--gold-bright);">0/4</strong></span>
+  </div>
+
+  <section id="orbit-stage-wrap">
+    <svg class="orbital-ring-svg" viewBox="0 0 1000 260" fill="none">
+      <defs>
+        <linearGradient id="goldTrack" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#8c6614" stop-opacity="0.45"/>
+          <stop offset="50%" stop-color="#f7e39c" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="#8c6614" stop-opacity="0.45"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="500" cy="130" rx="468" ry="100" stroke="url(#goldTrack)" stroke-width="5.5"/>
+      <ellipse cx="500" cy="130" rx="454" ry="92" stroke="url(#goldTrack)" stroke-width="1.5" stroke-dasharray="6 6"/>
+    </svg>
+
+    <div class="orbit-arena" id="orbitArena"></div>
+
+    <div class="orbit-controls">
+      <button class="nav-arrow" onclick="nudgeOrbit(-1)" title="Slide Left">‹</button>
+      <div class="orbit-hint" id="orbitStatus">Swipe gently to glide • Active: Quran, Hadith &amp; Sacred Sciences</div>
+      <button class="nav-arrow" onclick="nudgeOrbit(1)" title="Slide Right">›</button>
+    </div>
+  </section>
+
+  <section id="explorer-view">
+    <div class="explorer-bar">
+      <div class="breadcrumbs" id="breadcrumbs"></div>
+      <div style="display:flex; gap:7px; flex-wrap:wrap;">
+        <button class="tool-pill" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <button class="tool-pill" onclick="goHome()">← Back to Orbit</button>
+      </div>
+    </div>
+
+    <div class="workspace-split">
+      <div id="explorer-content"></div>
+
+      <aside class="katib-panel">
+        <h4><span>✍️ Al-Katib Study Margin</span><span style="font-size:0.65rem; opacity:0.8;">Auto-Saved</span></h4>
+        <textarea id="katibNotes" placeholder="Write personal lesson notes, Arabic roots, or formulas here..."></textarea>
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <button class="tool-pill" onclick="downloadNotesTxt()">📥 Download Notes</button>
+          <button class="tool-pill" onclick="openModal('citeModal')">📑 Cite</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="feature-dock">
+    <div class="dock-card" onclick="openPillar('exam')">
+      <div class="dock-icon">🏆</div>
+      <div class="dock-info">
+        <strong id="dock1Title">Live Quiz &amp; Exams</strong>
+        <span id="dock1Sub">Smart Recall &amp; Certificate</span>
+      </div>
+    </div>
+
+    <div class="dock-card" onclick="openModal('dailyTaskModal')">
+      <div class="dock-icon">✅</div>
+      <div class="dock-info">
+        <strong id="dock2Title">Daily Study Tasks</strong>
+        <span id="dockTaskSub">0/4 Completed Today</span>
+      </div>
+    </div>
+
+    <div class="dock-card" onclick="openModal('hidayahModal')">
+      <div class="dock-icon">✨</div>
+      <div class="dock-info">
+        <strong id="dock3Title">Hidayah AI Companion</strong>
+        <span id="dock3Sub">Roadmap &amp; Prompt Vault</span>
+      </div>
+    </div>
+
+    <div class="dock-card" onclick="openModal('flashModal')">
+      <div class="dock-icon">🗂️</div>
+      <div class="dock-info">
+        <strong id="dock4Title">Quick Flashcards</strong>
+        <span id="dock4Sub">1-Minute Memory Revision</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="audio-bar" id="audioBar">
+  <span id="audioLabel">🎧 Surah Ar-Rahman</span>
+  <button class="tool-pill" onclick="togglePlayAudio()" id="playPauseBtn">Pause</button>
+  <button class="close-btn" onclick="stopAudio()">✕</button>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box" id="modalBody"></div>
+</div>
+
+<script>
+  const LUGHAT = {
+    'إِنَّمَا': 'Root: أ-ن-م | Particle of restriction: "Solely / Verily only"',
+    'الأَعْمَالُ': 'Root: ع-م-ل | Plural of Amal: "Actions, deeds & intentional efforts"',
+    'بِالنِّيَّاتِ': 'Root: ن-و-ي | Preposition + Plural of Niyyah: "By sincere intentions"',
+    'مَا': 'Relative Pronoun: "Whatever / That which"',
+    'نَوَى': 'Root: ن-و-ي | Past Tense Verb (Form I): "He intended / resolved"'
+  };
+
+  const PILLARS = [
+    {
+      id: 'sacred',
+      icon: '📜',
+      arabic: 'مِيزَانُ الْعِلْم',
+      title: 'Quran, Hadith & Sacred Sciences',
+      titleUr: 'قرآن، حدیث اور علومِ اسلامیہ',
+      subfolders: [
+        {
+          id: 'bukhari',
+          title: 'Sahih al-Bukhari (Interactive Lughat & Sanad)',
+          desc: 'Click any Arabic word to inspect its 3-letter Root (Madda) & Grammar.',
+          ref: 'Verified Source: Sahih al-Bukhari (Darussalam / Sunnah.com Standard)',
+          hadith: {
+            title: 'Hadith #1: Actions are judged by Intentions',
+            arabic: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى',
+            translation: 'Actions are judged solely by intentions, and every person shall have only what they intended.',
+            ref: 'Sahih al-Bukhari, Book 1, Hadith #1 | Grade: Sahih (Authentic)',
+            sanad: [
+              'Rasoolullah ﷺ (Prophet Muhammad)',
+              'Umar ibn al-Khattab (RA)',
+              'Alqamah ibn Waqqas al-Laythi',
+              'Muhammad ibn Ibrahim al-Taymi',
+              'Yahya ibn Sa’id al-Ansari',
+              'Sufyan al-Thawri → Al-Humaydi → Imam al-Bukhari'
+            ]
+          }
+        },
+        {
+          id: 'tafsir_lessons',
+          title: 'Tafsir-ul-Quran — Structured Asbaq (Lessons 1–3)',
+          desc: 'Full step-by-step study lessons on Surah Al-Fatihah, Surah Al-Alaq & Surah Al-Asr.',
+          ref: 'Verified Source: Tafsir Ibn Kathir & Maarif-ul-Quran',
+          lessons: [
+            {
+              tab: 'Sabaq 1: Al-Fatihah',
+              heading: 'Sabaq 1: Surah Al-Fatihah — The Mother of the Book (Umm-ul-Kitab)',
+              arabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾',
+              body: 'Surah Al-Fatihah is the opening chapter of the Holy Quran and a complete prayer taught by Allah Himself. It begins with Allah’s infinite mercy (Ar-Rahman, Ar-Rahim) and establishes that all true praise belongs solely to the Sustainer of all worlds (Rabb-ul-Alamin). The middle verse "Iyyaka na’budu wa iyyaka nasta’in" (You alone we worship, and You alone we ask for help) is the core covenant between the servant and the Creator.',
+              urdu: 'خلاصہ سبق: سورۃ الفاتحہ پورے قرآن کا نچوڑ ہے۔ اس میں اللہ کی ربوبیت، رحمت، آخرت کی جوابدہی اور صرف اللہ سے مدد مانگنے کا بنیادی سبق دیا گیا ہے۔',
+              takeaway: 'Key Takeaway: Every study session and worldly effort should begin with Bismillah and seeking guidance onto the Straight Path (Sirat-al-Mustaqim).'
+            },
+            {
+              tab: 'Sabaq 2: Surah Al-Alaq',
+              heading: 'Sabaq 2: Surah Al-Alaq (96:1–5) — First Revelation & Sacred Knowledge',
+              arabic: 'اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴿١﴾ الَّذِي عَلَّمَ بِالْقَلَمِ ﴿٤﴾',
+              body: 'The very first command revealed to Prophet Muhammad ﷺ in Cave Hira was "Iqra" (Read!). Importantly, Islam does not separate spiritual faith from scientific inquiry—it commands reading in the Name of the Creator and honors "Al-Qalam" (The Pen), the instrument of preserving human knowledge, science, and history across generations.',
+              urdu: 'خلاصہ سبق: وحی کا پہلا لفظ "اقْرَأْ" (پڑھ) علم اور قلم کی عظمت کو بیان کرتا ہے، جو ایمان اور سائنسی تحقیق دونوں کو جوڑتا ہے۔',
+              takeaway: 'Key Takeaway: Pursuing beneficial science, engineering, and wisdom with sincere intention is an act of worship.'
+            },
+            {
+              tab: 'Sabaq 3: Surah Al-Asr',
+              heading: 'Sabaq 3: Surah Al-Asr — The Blueprint of Human Success',
+              arabic: 'وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ﴿٢﴾ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ',
+              body: 'Imam Al-Shafi’i remarked that if people pondered deeply over Surah Al-Asr alone, it would suffice for their guidance. Allah swears by Time (Al-Asr) that humanity is in constant loss except those who unite four pillars: (1) True Faith (Iman), (2) Righteous & constructive deeds, (3) Encouraging Truth (Al-Haqq), and (4) Steadfast Patience (As-Sabr).',
+              urdu: 'خلاصہ سبق: وقت کی قدر اور کامیابی کے چار اصول: ایمان، نیک عمل، حق کی نصیحت اور صبر و استقامت۔',
+              takeaway: 'Key Takeaway: Time is your most precious capital; invest every hour in learning, building, and helping others.'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'academics',
+      icon: '🎓',
+      arabic: 'آفَاقُ الْعِلْم',
+      title: 'Academics, BS Degrees & Robotics',
+      titleUr: 'یونیورسٹی ڈگریز، ایمبیڈڈ اور روبوٹکس',
+      subfolders: [
+        {
+          id: 'robotics_lessons',
+          title: 'Embedded Systems & Robotics — Study Book (Lessons 1–3)',
+          desc: 'Complete structured engineering lessons on Microcontrollers, PWM/Timers & ROS2 Kinematics.',
+          ref: 'Syllabus: MIT 6.141 / IEEE Embedded Systems',
+          lessons: [
+            {
+              tab: 'Lesson 1: Architecture',
+              heading: 'Lesson 1: ARM Cortex-M & ESP32 Microcontroller Architecture',
+              body: 'Unlike a general-purpose PC microprocessor, a Microcontroller (MCU) like the ESP32 or STM32 integrates a CPU core, Flash memory, SRAM, and hardware peripherals (GPIO, UART, SPI, I2C, ADC) onto a single chip. Real-time embedded firmware runs deterministic loops and responds to external sensor signals within microseconds using Hardware Interrupts (ISR).',
+              urdu: 'خلاصہ سبق: مائیکرو کنٹرولر (ESP32/ARM) ایک ہی چپ پر پروسیسر، میموری اور سینسر پنز (GPIO/I2C/SPI) کو یکجا کرتا ہے تاکہ روبوٹ فوری ردعمل دے سکے۔',
+              takeaway: 'Key Takeaway: Always keep Interrupt Service Routines (ISRs) short and non-blocking so real-time control loops never miss a deadline.'
+            },
+            {
+              tab: 'Lesson 2: PWM & Motors',
+              heading: 'Lesson 2: Pulse Width Modulation (PWM) & PID Motor Control',
+              body: 'Microcontrollers output digital HIGH (3.3V) or LOW (0V) signals. To control motor speed or LED brightness smoothly, we use PWM—switching a pin ON and OFF thousands of times per second. The Duty Cycle (0% to 100%) determines average power delivered. Combined with a PID (Proportional-Integral-Derivative) feedback loop from wheel encoders, a robot maintains exact velocity.',
+              urdu: 'خلاصہ سبق: PWM کے ذریعے ڈیجیٹل سگنل سے موٹر کی رفتار کو انتہائی نرمی سے کنٹرول کیا جاتا ہے، اور PID لوپ توازن برقرار رکھتا ہے۔',
+              takeaway: 'Key Takeaway: Duty Cycle = (Ton / Ttotal) × 100%. Higher frequency prevents audible motor whine.'
+            },
+            {
+              tab: 'Lesson 3: ROS2 & SLAM',
+              heading: 'Lesson 3: Autonomous Robotics, ROS2 Nodes & LiDAR SLAM',
+              body: 'Modern autonomous robots run on ROS2 (Robot Operating System 2), where sensors (LiDAR, IMU, Camera) publish data over Topics to planning nodes. Using SLAM (Simultaneous Localization and Mapping), a mobile robot builds a 2D/3D map of an unknown room while simultaneously tracking its own exact coordinates.',
+              urdu: 'خلاصہ سبق: ROS2 اور SLAM ٹیکنالوجی کی مدد سے خودکار روبوٹ اجنبی ماحول کا نقشہ بناتے ہیں اور رکاوٹوں سے بچتے ہوئے راستہ تلاش کرتے ہیں۔',
+              takeaway: 'Key Takeaway: Sensor fusion (combining LiDAR + IMU + Odometry) eliminates drift in autonomous navigation.'
+            }
+          ]
+        },
+        {
+          id: 'robotics_lab',
+          title: 'Interactive Embedded & Robotics Virtual Lab',
+          desc: 'Simulate Arduino/ESP32 GPIO pins, PWM LED control, and firmware live.',
+          ref: 'Lab Standard: IEEE Embedded Systems',
+          isVirtualLab: true
+        },
+        {
+          id: 'bs_roadmap',
+          title: '8-Semester BS Roadmap & CGPA Tracker',
+          desc: 'Track BS CS, AI, Robotics & Electrical Engineering semesters and credit hours.',
+          ref: 'Standard: HEC / IEEE Computing Curricula',
+          isRoadmap: true
+        }
+      ]
+    },
+    {
+      id: 'exam',
+      icon: '🏆',
+      arabic: 'مَيْدَانُ الامْتِحَان',
+      title: 'Online Quiz & Exam Center',
+      titleUr: 'آن لائن امتحان اور سرٹیفکیٹ ہال',
+      isExam: true
+    },
+    {
+      id: 'skills',
+      icon: '💻',
+      arabic: 'الْمَهَارَة',
+      title: 'Digital Skills & Freelancing',
+      titleUr: 'ڈیجیٹل اسکلز اور فری لانسنگ',
+      subfolders: [
+        {
+          id: 'freelancing_book',
+          title: 'Global Freelancing Handbook — Lessons 1–2',
+          desc: 'Practical lessons on building high-value profiles, writing proposals & client trust.',
+          ref: 'Verified Career Guide',
+          lessons: [
+            {
+              tab: 'Lesson 1: Positioning',
+              heading: 'Lesson 1: Crafting an Authority Profile on Upwork & LinkedIn',
+              body: 'International clients do not hire generic "jack-of-all-trades" profiles; they hire specialists who solve measurable problems. Lead your headline with your exact outcome (e.g., "Embedded Systems & ESP32 Firmware Engineer | Full-Stack Web Developer"), showcase 3 working case studies, and keep your bio concise and results-driven.',
+              urdu: 'خلاصہ سبق: عالمی کلائنٹس کا اعتماد جیتنے کے لیے اپنی خاص مہارت اور 3 مکمل پراجیکٹس کا پورٹ فولیو نمایاں کریں۔',
+              takeaway: 'Key Takeaway: Show proof of work (screenshots, GitHub links, live demos) in the first 3 lines of your profile.'
+            },
+            {
+              tab: 'Lesson 2: Proposals',
+              heading: 'Lesson 2: Writing High-Converting Client Proposals',
+              body: 'Never paste a generic template. In the first two sentences of your proposal, restate the client’s exact technical goal and propose a clear 3-step execution plan. End with one smart technical question that proves you deeply understand their project.',
+              urdu: 'خلاصہ سبق: پروپوزل کے شروع میں کلائنٹ کے مسئلے کا واضح حل پیش کریں اور آخر میں ایک بامقصد تکنیکی سوال پوچھیں۔',
+              takeaway: 'Key Takeaway: Clarity, honesty, and timely communication build long-term repeat clients.'
+            }
+          ]
+        },
+        {
+          id: 'aivault',
+          title: 'AI & Prompt Engineering Vault',
+          desc: 'One-click copy prompts for university study, coding & freelancing.',
+          ref: 'Kanz-ul-Uloom Prompt Library',
+          prompts: [
+            { label: 'University Concept Mastery Prompt', code: 'Explain [TOPIC] from first principles with 2 real-world engineering examples and 5 exam MCQs.' },
+            { label: 'Embedded / Robotics Debugging Prompt', code: 'Analyze this [ESP32/ROS2] code for race conditions, memory leaks, or interrupt latency: [PASTE CODE].' },
+            { label: 'Upwork Winning Proposal Prompt', code: 'Write a concise, high-trust proposal for [PROJECT] highlighting my solution and 2 clarifying questions.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'library',
+      icon: '🏛️',
+      arabic: 'مَكْتَبَةُ الْعَالَم',
+      title: 'World Library & Classics',
+      titleUr: 'عالمی کتب خانہ اور کلاسکس',
+      subfolders: [
+        {
+          id: 'haytham_book',
+          title: 'Kitab al-Manazir (Book of Optics) — Ibn al-Haytham',
+          desc: 'Study chapters from the 11th-century masterpiece that invented the Scientific Method.',
+          ref: 'Classical Manuscript (Basra / Cairo, 1021 CE)',
+          lessons: [
+            {
+              tab: 'Chapter 1: Light & Vision',
+              heading: 'Chapter 1: How Light Travels & Enters the Human Eye',
+              body: 'Before Ibn al-Haytham (Alhazen), ancient Greek thinkers believed the eye emitted invisible rays to feel objects. Through dark-chamber (Camera Obscura) experiments, Ibn al-Haytham proved that light travels in straight lines from luminous objects into the eye—laying the foundation for modern cameras, lenses, and optical physics.',
+              urdu: 'خلاصہ سبق: ابن الہیثم نے تجربات سے ثابت کیا کہ روشنی اشیاء سے منعکس ہو کر آنکھ میں داخل ہوتی ہے، جو جدید کیمرہ اور بصریات کی بنیاد ہے۔',
+              takeaway: 'Key Takeaway: True science demands skeptical testing and repeatable experiments rather than blind assumption.'
+            },
+            {
+              tab: 'Chapter 2: Scientific Method',
+              heading: 'Chapter 2: The Duty of the Seeker of Truth',
+              body: 'In his famous preface, Ibn al-Haytham wrote: "The seeker after truth is not one who studies the writings of the ancients and puts his trust in them, but rather the one who suspects his faith in them and questions what he gathers from them, submitting to argument and demonstration."',
+              urdu: 'خلاصہ سبق: حق کے متلاشی کو چاہیے کہ وہ ہر دعوے کو دلیل اور تجربے کی کسوٹی پر پرکھے۔',
+              takeaway: 'Key Takeaway: Critical thinking and empirical verification are core Islamic scholarly traditions.'
+            }
+          ]
+        },
+        {
+          id: 'khaldun_book',
+          title: 'Al-Muqaddimah — Ibn Khaldun (History & Sociology)',
+          desc: 'Foundational lessons on civilizations, economics, education & social cohesion.',
+          ref: 'Classical Manuscript (1377 CE)',
+          lessons: [
+            {
+              tab: 'Chapter 1: Asabiyyah',
+              heading: 'Chapter 1: Social Cohesion (Asabiyyah) & Rise of Civilizations',
+              body: 'Ibn Khaldun discovered that nations rise through shared purpose, justice, and mutual solidarity (Asabiyyah), and decline when luxury, corruption, and heavy taxation destroy productive work.',
+              urdu: 'خلاصہ سبق: قوموں کا عروج باہمی اتحاد، انصاف اور محنت سے ہوتا ہے، جبکہ عیش پرستی اور ناانصافی زوال کا سبب بنتی ہے۔',
+              takeaway: 'Key Takeaway: Justice and productive education sustain prosperous societies.'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'kids',
+      icon: '🌍',
+      arabic: 'گُلِسْتَانِ أَطْفَال',
+      title: 'Kids Global Academy',
+      titleUr: 'بچوں کی عالمی اکیڈمی',
+      subfolders: [
+        {
+          id: 'prophets_book',
+          title: 'Qasas-ul-Anbiya — Stories of the Prophets (Lessons 1–2)',
+          desc: 'Inspiring, authentic stories for young learners with moral lessons.',
+          ref: 'Authentic Seerah & Qasas',
+          lessons: [
+            {
+              tab: 'Story 1: Prophet Ibrahim',
+              heading: 'Lesson 1: Prophet Ibrahim (AS) & Looking at the Stars',
+              body: 'Young Ibrahim (AS) looked at the bright stars, the glowing moon, and the rising sun, realizing that things which fade away cannot be the Eternal Creator. He declared his devotion to Allah, the Maker of the heavens and the earth, teaching children to use curiosity and wisdom.',
+              urdu: 'خلاصہ سبق: حضرت ابراہیم علیہ السلام نے ستاروں، چاند اور سورج پر غور کرکے کائنات کے حقیقی خالق کو پہچانا۔',
+              takeaway: 'Moral: Always think deeply about Allah’s creation and stand bravely for the truth.'
+            },
+            {
+              tab: 'Story 2: Mercy of Prophet ﷺ',
+              heading: 'Lesson 2: Kindness to Children, Neighbors & Animals',
+              body: 'Prophet Muhammad ﷺ always greeted children with a warm smile, shortened his prayer when he heard a baby crying so the mother would not worry, and taught that giving water to a thirsty animal brings Allah’s forgiveness.',
+              urdu: 'خلاصہ سبق: نبی کریم ﷺ بچوں سے بے حد شفقت فرماتے اور جانوروں تک پر رحم کرنے کی تعلیم دیتے تھے۔',
+              takeaway: 'Moral: True strength is shown through gentleness, honesty, and helping every living creature.'
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  /* =========================================================
+     SILKY-SMOOTH INERTIA PHYSICS 3D ORBIT ENGINE
+  ========================================================= */
+  let currentLang = 'en';
+  let orbitPos = 0;         // Continuous floating-point index
+  let orbitVel = 0;         // Angular velocity for smooth glide
+  let targetPos = 0;        // Nearest snap point when released
+  let isDragging = false;
+  let lastPointerX = 0;
+  let lastPointerTime = 0;
+  let totalDragDist = 0;
+  let medallionEls = [];
+
+  function initOrbitDOM() {
+    const arena = document.getElementById('orbitArena');
+    arena.innerHTML = PILLARS.map((p, idx) => `
+      <div class="medallion" id="med_${idx}">
+        <div class="med-icon">${p.icon}</div>
+        <div class="med-arabic">${p.arabic}</div>
+        <div class="med-title" id="med_title_${idx}">${p.title}</div>
+        <span class="med-cta" id="med_cta_${idx}">Enter Sanctuary →</span>
+      </div>
+    `).join('');
+
+    medallionEls = PILLARS.map((p, idx) => {
+      const el = document.getElementById(`med_${idx}`);
+      el.addEventListener('click', () => {
+        if (totalDragDist > 8) return; // Ignore click if user was swiping
+        const activeIdx = ((Math.round(orbitPos) % PILLARS.length) + PILLARS.length) % PILLARS.length;
+        if (idx === activeIdx) {
+          openPillar(p.id);
+        } else {
+          // Smoothly glide shortest path to clicked medallion
+          let diff = idx - activeIdx;
+          if (diff > PILLARS.length / 2) diff -= PILLARS.length;
+          if (diff < -PILLARS.length / 2) diff += PILLARS.length;
+          targetPos = Math.round(orbitPos) + diff;
+          orbitVel = 0;
+        }
+      });
+      return el;
+    });
+  }
+
+  function updateOrbitLabels() {
+    PILLARS.forEach((p, idx) => {
+      const tEl = document.getElementById(`med_title_${idx}`);
+      const cEl = document.getElementById(`med_cta_${idx}`);
+      if (!tEl) return;
+      tEl.textContent = currentLang === 'ur' ? p.titleUr : p.title;
+      tEl.style.fontFamily = currentLang === 'ur' ? "'Noto Nastaliq Urdu', serif" : "'Cinzel', serif";
+      tEl.style.fontSize = currentLang === 'ur' ? '0.9rem' : '0.94rem';
+      cEl.textContent = currentLang === 'ur' ? 'کھولیں ←' : 'Enter Sanctuary →';
+    });
+  }
+
+  function animateOrbit() {
+    const total = PILLARS.length;
+    if (!isDragging) {
+      if (Math.abs(orbitVel) > 0.0008) {
+        orbitPos += orbitVel;
+        orbitVel *= 0.92; // Silky friction deceleration
+        targetPos = Math.round(orbitPos);
+      } else {
+        orbitVel = 0;
+        // Spring glide smoothly toward targetPos
+        orbitPos += (targetPos - orbitPos) * 0.11;
+      }
+    }
+
+    const isMobile = window.innerWidth < 768;
+    const radiusX = isMobile ? 148 : 390;
+    const radiusY = isMobile ? 22 : 44;
+
+    let frontIdx = 0;
+    let maxDepth = -99;
+
+    for (let i = 0; i < total; i++) {
+      let diff = ((i - orbitPos) % total + total) % total;
+      if (diff > total / 2) diff -= total;
+
+      const angle = (diff * (2 * Math.PI)) / total;
+      const x = Math.sin(angle) * radiusX;
+      const y = -Math.cos(angle) * radiusY + (Math.cos(angle) > 0 ? 12 : -14);
+      const depth = Math.cos(angle); // 1 at front, -1 at back
+
+      if (depth > maxDepth) {
+        maxDepth = depth;
+        frontIdx = i;
+      }
+
+      const scale = 0.64 + ((depth + 1) / 2) * 0.38; // 0.64 to 1.02
+      const opacity = 0.62 + ((depth + 1) / 2) * 0.38;
+      const zIndex = Math.round((depth + 2) * 10);
+
+      const el = medallionEls[i];
+      if (el) {
+        el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.zIndex = zIndex;
+        const isFront = Math.abs(diff) < 0.28;
+        el.classList.toggle('is-front', isFront);
+        const cta = document.getElementById(`med_cta_${i}`);
+        if (cta) cta.style.opacity = isFront ? '1' : '0';
+      }
+    }
+
+    const statusEl = document.getElementById('orbitStatus');
+    if (statusEl && PILLARS[frontIdx]) {
+      const activeTitle = currentLang === 'ur' ? PILLARS[frontIdx].titleUr : PILLARS[frontIdx].title;
+      statusEl.textContent = `Swipe gently to glide • Active: ${activeTitle}`;
+    }
+
+    requestAnimationFrame(animateOrbit);
+  }
+
+  function nudgeOrbit(dir) {
+    orbitVel = 0;
+    targetPos = Math.round(orbitPos) + dir;
+  }
+
+  const arenaEl = document.getElementById('orbitArena');
+  arenaEl.addEventListener('pointerdown', e => {
+    isDragging = true;
+    lastPointerX = e.clientX;
+    lastPointerTime = performance.now();
+    totalDragDist = 0;
+    orbitVel = 0;
+  });
+
+  window.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    const now = performance.now();
+    const dx = e.clientX - lastPointerX;
+    const dt = Math.max(8, now - lastPointerTime);
+    totalDragDist += Math.abs(dx);
+
+    // Gentle sensitivity so a light swipe glides smoothly
+    const deltaPos = -dx / 240;
+    orbitPos += deltaPos;
+    orbitVel = (deltaPos / dt) * 16;
+
+    lastPointerX = e.clientX;
+    lastPointerTime = now;
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    // Clamp max throw velocity for graceful inertia
+    orbitVel = Math.max(-0.28, Math.min(0.28, orbitVel));
+    targetPos = Math.round(orbitPos + orbitVel * 5);
+  });
+
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      document.getElementById('globalSearch').focus();
+    }
+    if (document.getElementById('orbit-stage-wrap').style.display !== 'none') {
+      if (e.key === 'ArrowRight') nudgeOrbit(1);
+      if (e.key === 'ArrowLeft') nudgeOrbit(-1);
+    }
+  });
+
+  /* =========================================================
+     THEME, BILINGUAL & NAVIGATION
+  ========================================================= */
+  function toggleTheme() {
+    document.body.classList.toggle('day-mode');
+    const isDay = document.body.classList.contains('day-mode');
+    localStorage.setItem('ku_theme', isDay ? 'day' : 'night');
+    document.getElementById('themeBtn').textContent = isDay ? '🌙 Night Mode' : '☀️ Day / Night';
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'en' ? 'ur' : 'en';
+    document.getElementById('langBtn').textContent = currentLang === 'ur' ? '🌐 English' : '🌐 اردو / EN';
+    document.getElementById('dock1Title').textContent = currentLang === 'ur' ? 'آن لائن کوئز اور سرٹیفکیٹ' : 'Live Quiz & Exams';
+    document.getElementById('dock2Title').textContent = currentLang === 'ur' ? 'روزانہ کے تعلیمی اہداف' : 'Daily Study Tasks';
+    document.getElementById('dock3Title').textContent = currentLang === 'ur' ? 'ہدایہ اے آئی اسسٹنٹ' : 'Hidayah AI Companion';
+    document.getElementById('dock4Title').textContent = currentLang === 'ur' ? 'فوری فلیش کارڈز' : 'Quick Flashcards';
+    updateOrbitLabels();
+  }
+
+  function goHome() {
+    document.getElementById('explorer-view').style.display = 'none';
+    document.getElementById('orbit-stage-wrap').style.display = 'flex';
+  }
+
+  function openPillar(id) {
+    const p = PILLARS.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('orbit-stage-wrap').style.display = 'none';
+    document.getElementById('explorer-view').style.display = 'flex';
+    document.getElementById('breadcrumbs').innerHTML = `<span class="crumb" onclick="goHome()">Orbit Home</span> › <span>${p.title}</span>`;
+
+    if (p.isExam) { renderExamCenter(); return; }
+    document.getElementById('explorer-content').innerHTML = `
+      <div class="sub-grid">
+        ${p.subfolders.map(sf => `
+          <div class="sub-card" onclick="openSubfolder('${p.id}', '${sf.id}', 0)">
+            <h3>📖 ${sf.title}</h3>
+            <p>${sf.desc}</p>
+            <span class="badge-ref">${sf.ref || 'Verified Study Book'}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function openSubfolder(pid, sid, lessonIdx = 0) {
+    const p = PILLARS.find(x => x.id === pid);
+    const sf = p.subfolders.find(x => x.id === sid);
+    localStorage.setItem('ku_last_bookmark', JSON.stringify({ pid, sid, lessonIdx, title: sf.title }));
+
+    document.getElementById('orbit-stage-wrap').style.display = 'none';
+    document.getElementById('explorer-view').style.display = 'flex';
+    document.getElementById('breadcrumbs').innerHTML = `
+      <span class="crumb" onclick="goHome()">Orbit Home</span> ›
+      <span class="crumb" onclick="openPillar('${p.id}')">${p.title}</span> ›
+      <span>${sf.title}</span>
+    `;
+    const c = document.getElementById('explorer-content');
+
+    /* FULL STRUCTURED BOOK LESSONS (ASBAQ) */
+    if (sf.lessons) {
+      const L = sf.lessons[lessonIdx] || sf.lessons[0];
+      c.innerHTML = `
+        <div class="reader-box">
+          <h2>📖 ${sf.title}</h2>
+          <div class="lesson-tabs">
+            ${sf.lessons.map((item, i) => `
+              <button class="lesson-tab ${i === lessonIdx ? 'active' : ''}" onclick="openSubfolder('${pid}', '${sid}', ${i})">${item.tab}</button>
+            `).join('')}
+          </div>
+          <div class="lesson-article">
+            <h3>${L.heading}</h3>
+            ${L.arabic ? `<div class="arabic-block">${L.arabic}</div>` : ''}
+            <p>${L.body}</p>
+            ${L.urdu ? `<p style="font-family:'Noto Nastaliq Urdu',serif; direction:rtl; text-align:right; color:var(--gold-bright); font-size:0.95rem; line-height:1.9;">${L.urdu}</p>` : ''}
+            <div class="lesson-box-takeaway">✨ <strong>${L.takeaway}</strong></div>
+            <div style="display:flex; justify-content:space-between; margin-top:12px;">
+              <button class="tool-pill" ${lessonIdx === 0 ? 'disabled style="opacity:0.4;"' : `onclick="openSubfolder('${pid}', '${sid}', ${lessonIdx - 1})"`}>← Previous Sabaq</button>
+              <button class="tool-pill" ${lessonIdx >= sf.lessons.length - 1 ? 'disabled style="opacity:0.4;"' : `onclick="openSubfolder('${pid}', '${sid}', ${lessonIdx + 1})"`}>Next Sabaq →</button>
+            </div>
+          </div>
+        </div>`;
+      return;
+    }
+
+    if (sf.hadith) {
+      const h = sf.hadith;
+      const interactiveArabic = h.arabic.split(' ').map(w => `<span class="ar-word" onclick="inspectArabic('${w}')">${w}</span>`).join(' ');
+      c.innerHTML = `
+        <div class="reader-box">
+          <h2>${h.title}</h2>
+          <div id="lughatOut" class="lughat-box">💡 <strong>Lughat-ul-Hadith:</strong> Click any Arabic word below to inspect its 3-letter Root (Madda) &amp; Grammar.</div>
+          <div class="arabic-block">${interactiveArabic}</div>
+          <p><strong>Translation:</strong> ${h.translation}</p>
+          <span class="badge-ref">${h.ref}</span>
+          <h3 style="margin-top:12px; font-size:0.86rem; color:var(--gold-bright);">📜 Visual Chain of Narration (Sanad)</h3>
+          <div class="sanad-tree">${h.sanad.map(n => `<div class="sanad-node">${n}</div>`).join('')}</div>
+        </div>`;
+      return;
+    }
+
+    if (sf.isRoadmap) {
+      const semesters = [
+        { sem: 'Semester 1', courses: 'Programming Fundamentals, Calculus I, Applied Physics, Islamic Studies', cr: 16 },
+        { sem: 'Semester 2', courses: 'OOP (C++), Digital Logic Design (DLD), Linear Algebra, Communication Skills', cr: 17 },
+        { sem: 'Semester 3', courses: 'Data Structures & Algorithms, Microprocessors & Assembly, Discrete Math', cr: 16 },
+        { sem: 'Semester 4', courses: 'Operating Systems, Computer Architecture, Signals & Systems, Probability', cr: 17 },
+        { sem: 'Semester 5', courses: 'Embedded Systems (ARM/ESP32), Database Systems, Control Systems', cr: 16 },
+        { sem: 'Semester 6', courses: 'Artificial Intelligence, Robotics Kinematics, Computer Networks', cr: 17 },
+        { sem: 'Semester 7', courses: 'ROS2 & Autonomous Navigation, Machine Learning, Final Year Project I', cr: 15 },
+        { sem: 'Semester 8', courses: 'Edge AI / TinyML, Professional Ethics, Final Year Project II', cr: 15 }
+      ];
+      const done = JSON.parse(localStorage.getItem('ku_bs_sems') || '[]');
+      const pct = Math.round((done.length / semesters.length) * 100);
+      c.innerHTML = `
+        <div class="reader-box">
+          <h2>🎓 8-Semester BS CS / Robotics Roadmap &amp; CGPA Tracker</h2>
+          <p style="font-size:0.78rem; color:var(--text-muted);">Degree Completion: <strong id="bsPct">${pct}%</strong> (${done.length * 16}/129 Credit Hours)</p>
+          <div class="progress-wrap"><div class="progress-fill" id="bsBar" style="width:${pct}%"></div></div>
+          ${semesters.map((s, i) => `
+            <label class="check-item">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <input type="checkbox" ${done.includes(i) ? 'checked' : ''} onchange="toggleSem(${i}, ${semesters.length})">
+                <div><strong>${s.sem} (${s.cr} Cr):</strong> <span style="font-size:0.76rem; color:var(--text-muted);">${s.courses}</span></div>
+              </div>
+            </label>`).join('')}
+        </div>`;
+      return;
+    }
+
+    if (sf.isVirtualLab) {
+      c.innerHTML = `
+        <div class="reader-box">
+          <h2>🤖 Embedded Systems &amp; Robotics Virtual Lab (ESP32 / Arduino)</h2>
+          <p style="font-size:0.78rem; color:var(--text-muted);">Edit the firmware code or adjust PWM duty cycle to test hardware live:</p>
+          <div class="lab-grid">
+            <div>
+              <strong style="font-size:0.78rem; color:var(--gold-bright);">Firmware Editor (C++ / Arduino):</strong>
+              <textarea class="code-sim" id="simCode">void setup() {\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(13, HIGH); // Turn LED ON\n}</textarea>
+              <div style="display:flex; gap:7px; margin-top:8px;">
+                <button class="tool-pill" onclick="runSimCode()">▶ Run Firmware</button>
+                <button class="tool-pill" onclick="toggleLed(false)">⏹ Reset Pin 13</button>
+              </div>
+            </div>
+            <div class="breadboard">
+              <div style="font-size:0.76rem; color:#9be7c4;">VIRTUAL BREADBOARD • ESP32-S3</div>
+              <div class="led-bulb" id="simLed"></div>
+              <div id="simStatus" style="font-size:0.76rem; margin-top:6px;">GPIO 13 State: LOW (0V)</div>
+              <div style="margin-top:10px; font-size:0.72rem; color:#b8e0d2;">PWM Duty Cycle: <input type="range" min="0" max="100" value="100" oninput="setPwm(this.value)"></div>
+            </div>
+          </div>
+        </div>`;
+      return;
+    }
+
+    if (sf.prompts) {
+      c.innerHTML = `
+        <div class="reader-box">
+          <h2>${sf.title}</h2>
+          ${sf.prompts.map((pr, i) => `
+            <div style="background:rgba(0,0,0,0.25); border:1px solid rgba(212,175,55,0.35); border-radius:9px; padding:10px; margin-bottom:8px;">
+              <strong style="color:var(--gold-bright); font-size:0.82rem;">${pr.label}</strong>
+              <code id="prm_${i}" style="display:block; margin:5px 0; font-size:0.78rem;">${pr.code}</code>
+              <button class="tool-pill" onclick="copyText('prm_${i}')">📋 Copy Prompt</button>
+            </div>`).join('')}
+        </div>`;
+    }
+  }
+
+  function resumeLastLesson() {
+    const saved = JSON.parse(localStorage.getItem('ku_last_bookmark') || 'null');
+    if (saved) openSubfolder(saved.pid, saved.sid, saved.lessonIdx || 0);
+    else openSubfolder('sacred', 'tafsir_lessons', 0);
+  }
+
+  function inspectArabic(w) {
+    const clean = w.replace(/[،.]/g, '');
+    const info = LUGHAT[clean] || `Word: ${clean} — Classical Arabic Morphology (Sarf & Nahw)`;
+    document.getElementById('lughatOut').innerHTML = `🔍 <strong>${clean}:</strong> ${info}`;
+  }
+
+  function toggleSem(idx, total) {
+    let done = JSON.parse(localStorage.getItem('ku_bs_sems') || '[]');
+    done = done.includes(idx) ? done.filter(i => i !== idx) : [...done, idx];
+    localStorage.setItem('ku_bs_sems', JSON.stringify(done));
+    const pct = Math.round((done.length / total) * 100);
+    document.getElementById('bsBar').style.width = pct + '%';
+    document.getElementById('bsPct').textContent = pct + '%';
+    updateScholarRank();
+  }
+
+  function runSimCode() {
+    const code = document.getElementById('simCode').value;
+    toggleLed(code.includes('HIGH'));
+  }
+  function toggleLed(on) {
+    const led = document.getElementById('simLed');
+    if (!led) return;
+    led.classList.toggle('on', on);
+    document.getElementById('simStatus').textContent = on ? 'GPIO 13 State: HIGH (3.3V) — Active!' : 'GPIO 13 State: LOW (0V)';
+  }
+  function setPwm(val) {
+    const led = document.getElementById('simLed');
+    if (led) { led.classList.add('on'); led.style.opacity = Math.max(0.15, val / 100); }
+    document.getElementById('simStatus').textContent = `GPIO 13 PWM Duty Cycle: ${val}%`;
+  }
+
+  const notesEl = document.getElementById('katibNotes');
+  notesEl.value = localStorage.getItem('ku_katib_notes') || '';
+  notesEl.addEventListener('input', () => localStorage.setItem('ku_katib_notes', notesEl.value));
+
+  function downloadNotesTxt() {
+    const blob = new Blob([`KANZ-UL-ULOOM — AL-KATIB STUDY NOTES\n====================================\n\n${notesEl.value}`], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Kanz-ul-Uloom-Study-Notes.txt';
+    a.click();
+  }
+
+  const DAILY_TASKS = [
+    'Study 1 Sabaq from Tafsir-ul-Quran or Hadith',
+    'Complete 1 Embedded / Robotics Engineering Lesson',
+    'Practice 3 Active-Recall Flashcards',
+    'Score 75%+ in the Online Quiz Center'
+  ];
+
+  function getSavedDaily() { return JSON.parse(localStorage.getItem('ku_daily_tasks') || '[]'); }
+
+  function updateScholarRank() {
+    const dailyDone = getSavedDaily().length;
+    const semsDone = JSON.parse(localStorage.getItem('ku_bs_sems') || '[]').length;
+    document.getElementById('topTaskBadge').textContent = `${dailyDone}/4`;
+    document.getElementById('dockTaskSub').textContent = `${dailyDone}/4 Completed Today`;
+    const points = dailyDone + semsDone;
+    const rank = points >= 6 ? 'Muhaqqiq (Researcher)' : points >= 2 ? 'Muta’allim (Scholar)' : 'Talib-ul-Ilm';
+    document.getElementById('scholarRankBadge').textContent = rank;
+  }
+
+  function toggleDailyTask(idx) {
+    let saved = getSavedDaily();
+    saved = saved.includes(idx) ? saved.filter(i => i !== idx) : [...saved, idx];
+    localStorage.setItem('ku_daily_tasks', JSON.stringify(saved));
+    updateScholarRank();
+    const bar = document.getElementById('dailyProgBar');
+    if (bar) bar.style.width = Math.round((saved.length / DAILY_TASKS.length) * 100) + '%';
+  }
+
+  const QUIZ = [
+    { q: 'Who proved via Camera Obscura experiments that light enters the eye in straight lines?', opts: ['Ibn al-Haytham', 'Al-Khwarizmi', 'Ibn Battuta'], ans: 0 },
+    { q: 'What was the very first command revealed in Surah Al-Alaq?', opts: ['Iqra (Read)', 'Qum (Stand)', 'Salli (Pray)'], ans: 0 },
+    { q: 'Which function sets a microcontroller pin as output in Arduino/ESP32?', opts: ['pinMode(13, OUTPUT)', 'digitalRead(13)', 'analogBegin()'], ans: 0 },
+    { q: 'What is the 3-letter Arabic root of "الأعمال" (Actions)?', opts: ['ع-ل-م', 'ع-م-ل', 'ن-و-ي'], ans: 1 }
+  ];
+  let userAns = {};
+
+  function renderExamCenter() {
+    userAns = {};
+    document.getElementById('explorer-content').innerHTML = `
+      <div class="reader-box">
+        <h2>🏆 Live Assessment &amp; Certificate Hall</h2>
+        ${QUIZ.map((item, qi) => `
+          <div style="margin-bottom:10px;">
+            <strong style="font-size:0.82rem;">Q${qi + 1}. ${item.q}</strong>
+            ${item.opts.map((opt, oi) => `<button class="quiz-opt" id="q_${qi}_${oi}" onclick="selOpt(${qi}, ${oi})">${opt}</button>`).join('')}
+          </div>`).join('')}
+        <button class="tool-pill" onclick="submitQuiz()">Submit &amp; Generate Certificate ✨</button>
+        <div id="quizResult"></div>
+      </div>`;
+  }
+  function selOpt(qi, oi) {
+    userAns[qi] = oi;
+    for (let i = 0; i < 3; i++) {
+      const el = document.getElementById(`q_${qi}_${i}`);
+      if (el) el.style.borderColor = i === oi ? '#f7e39c' : 'rgba(212,175,55,0.35)';
+    }
+  }
+  function submitQuiz() {
+    let score = 0;
+    QUIZ.forEach((q, i) => { if (userAns[i] === q.ans) score++; });
+    const pct = Math.round((score / QUIZ.length) * 100);
+    const res = document.getElementById('quizResult');
+    if (pct >= 75) {
+      const name = prompt('You scored ' + pct + '%! Enter your full name for the certificate:') || 'Distinguished Scholar';
+      res.innerHTML = `
+        <div class="cert-frame">
+          <div style="font-family:'Amiri',serif; font-size:1.35rem; color:var(--gold-bright);">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+          <h2 style="margin:6px 0;">CERTIFICATE OF EXCELLENCE</h2>
+          <p>Awarded to <strong style="color:var(--gold-bright); font-size:1.1rem;">${name}</strong> for passing with <strong>${pct}%</strong>.</p>
+          <button class="tool-pill" style="margin-top:10px;" onclick="window.print()">🖨️ Print / Save PDF</button>
+        </div>`;
+    } else {
+      res.innerHTML = `<p style="margin-top:10px; color:var(--gold-bright);">Score: <strong>${pct}%</strong>. Review the book lessons and try again to unlock your certificate at 75%+!</p>`;
+    }
+  }
+
+  const WISDOMS = [
+    { ar: 'طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ', en: 'Seeking knowledge is an obligation upon every Muslim.' },
+    { ar: 'وَقُل رَّبِّ زِدْنِي عِلْمًا', en: 'And say: My Lord, increase me in knowledge. (20:114)' },
+    { ar: 'خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ', en: 'The best of people are those most beneficial to others.' }
+  ];
+  let wIdx = 0;
+  function nextWisdom() {
+    wIdx = (wIdx + 1) % WISDOMS.length;
+    document.getElementById('wisdom-text').innerHTML = `<span class="ar">${WISDOMS[wIdx].ar}</span> — ${WISDOMS[wIdx].en}`;
+  }
+
+  let fcIdx = 0, fcFlip = false;
+  const CARDS = [
+    { f: 'الحكمة (Al-Hikmah)', b: 'Wisdom — Placing everything in its rightful place.' },
+    { f: 'PWM in Embedded Systems', b: 'Pulse Width Modulation — Smoothly controlling motor power using digital pulses.' },
+    { f: 'Asabiyyah (عصبية)', b: 'Ibn Khaldun’s concept of social cohesion & shared civic solidarity.' }
+  ];
+
+  function openModal(type) {
+    const body = document.getElementById('modalBody');
+    document.getElementById('modalBackdrop').style.display = 'grid';
+
+    if (type === 'hidayahModal') {
+      body.innerHTML = `
+        <div class="modal-head"><h3>✨ Hidayah AI Study Companion</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">Select a study goal or open the AI Prompt Vault:</p>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <button class="tool-pill" onclick="aiAdvisor('robotics')">🤖 Build Weekly BS CS + Embedded Robotics Plan</button>
+          <button class="tool-pill" onclick="aiAdvisor('optics')">📜 Link Ibn al-Haytham’s Optics with Modern Computer Vision</button>
+          <button class="tool-pill" onclick="closeModal(); openSubfolder('skills','aivault', 0)">📋 Open Full AI Prompt Vault</button>
+        </div>
+        <div id="aiAdvisorOut" class="reader-box" style="margin-top:10px; font-size:0.8rem;">Choose an option above to generate a structured roadmap.</div>`;
+    } else if (type === 'dailyTaskModal') {
+      const saved = getSavedDaily();
+      const pct = Math.round((saved.length / DAILY_TASKS.length) * 100);
+      body.innerHTML = `
+        <div class="modal-head"><h3>✅ Today's Scholarly Tasks</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <div class="progress-wrap"><div class="progress-fill" id="dailyProgBar" style="width:${pct}%"></div></div>
+        ${DAILY_TASKS.map((t, idx) => `
+          <label class="check-item">
+            <input type="checkbox" ${saved.includes(idx) ? 'checked' : ''} onchange="toggleDailyTask(${idx})">
+            <span>${t}</span>
+          </label>`).join('')}`;
+    } else if (type === 'moodModal') {
+      body.innerHTML = `
+        <div class="modal-head"><h3>💚 Ayah for Your Heart</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="tool-pill" onclick="showMood('anxious')">Anxious</button>
+          <button class="tool-pill" onclick="showMood('focus')">Need Focus</button>
+          <button class="tool-pill" onclick="showMood('grateful')">Grateful</button>
+        </div>
+        <div id="moodOut" class="reader-box">Select how you feel above.</div>`;
+    } else if (type === 'flashModal') {
+      fcFlip = false;
+      body.innerHTML = `
+        <div class="modal-head"><h3>🗂️ Active-Recall Flashcards</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <div class="flashcard" onclick="flipCard()" id="fcBox"><div><small style="color:var(--gold-bright);">CLICK TO FLIP</small><h3 style="margin-top:8px;">${CARDS[fcIdx].f}</h3></div></div>
+        <button class="tool-pill" onclick="nextCard()">Next →</button>`;
+    } else if (type === 'citeModal') {
+      body.innerHTML = `
+        <div class="modal-head"><h3>📑 Instant Citation Generator</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <input id="cAuth" placeholder="Author / Imam" style="width:100%; padding:8px; margin-bottom:8px; border-radius:8px; border:1px solid var(--gold); background:rgba(0,0,0,0.25); color:var(--text-main);">
+        <input id="cTitle" placeholder="Book / Lesson Title" style="width:100%; padding:8px; margin-bottom:10px; border-radius:8px; border:1px solid var(--gold); background:rgba(0,0,0,0.25); color:var(--text-main);">
+        <button class="tool-pill" onclick="genCite()">Generate</button>
+        <p id="cOut" style="margin-top:10px; font-size:0.82rem; color:var(--gold-bright);"></p>`;
+    } else if (type === 'soundModal') {
+      body.innerHTML = `
+        <div class="modal-head"><h3>🎧 Background Quran Tilawat</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button class="tool-pill" onclick="playSurah('Surah Ar-Rahman', 'https://server8.mp3quran.net/afs/055.mp3')">▶ Surah Ar-Rahman</button>
+          <button class="tool-pill" onclick="playSurah('Surah Al-Mulk', 'https://server8.mp3quran.net/afs/067.mp3')">▶ Surah Al-Mulk</button>
+          <button class="tool-pill" onclick="playSurah('Surah Al-Fatihah', 'https://server8.mp3quran.net/afs/001.mp3')">▶ Surah Al-Fatihah</button>
+        </div>`;
+    }
+  }
+  function closeModal() { document.getElementById('modalBackdrop').style.display = 'none'; }
+
+  function aiAdvisor(topic) {
+    const out = document.getElementById('aiAdvisorOut');
+    if (topic === 'robotics') {
+      out.innerHTML = `<strong>📅 Weekly Hybrid Roadmap:</strong><br>• <strong>Mon/Wed:</strong> Data Structures (C++) + ESP32 GPIO Lab<br>• <strong>Tue/Thu:</strong> Linear Algebra + ROS2 Kinematics<br>• <strong>Fri:</strong> Tafsir-ul-Quran Asbaq &amp; Sahih Bukhari`;
+    } else {
+      out.innerHTML = `<strong>🔗 Cross-Discipline Bridge:</strong><br>Ibn al-Haytham proved in <em>Kitab al-Manazir</em> (1021 CE) that light enters the eye in straight rays—forming the exact mathematical basis of modern <strong>Pinhole Camera Models &amp; Robotic Computer Vision</strong>.`;
+    }
+  }
+
+  function showMood(m) {
+    const map = {
+      anxious: '<strong>Surah Ash-Sharh (94:5):</strong> <em>"Indeed, with hardship comes ease."</em>',
+      focus: '<strong>Dua (20:25):</strong> <em>"Rabbi-shrah li sadri wa yassir li amri."</em>',
+      grateful: '<strong>Surah Ibrahim (14:7):</strong> <em>"If you are grateful, I will surely increase you."</em>'
+    };
+    document.getElementById('moodOut').innerHTML = map[m];
+  }
+  function flipCard() {
+    fcFlip = !fcFlip;
+    document.getElementById('fcBox').innerHTML = `<div><small style="color:var(--gold-bright);">${fcFlip ? 'ANSWER' : 'QUESTION'}</small><h3 style="margin-top:8px;">${fcFlip ? CARDS[fcIdx].b : CARDS[fcIdx].f}</h3></div>`;
+  }
+  function nextCard() { fcIdx = (fcIdx + 1) % CARDS.length; openModal('flashModal'); }
+  function genCite() {
+    document.getElementById('cOut').textContent = `${document.getElementById('cAuth').value || 'Author'}. (2026). ${document.getElementById('cTitle').value || 'Title'}. Kanz-ul-Uloom Archive.`;
+  }
+
+  const bgAudio = new Audio();
+  function playSurah(t, u) {
+    bgAudio.src = u; bgAudio.play();
+    document.getElementById('audioLabel').textContent = '🎧 ' + t;
+    document.getElementById('audioBar').style.display = 'flex';
+    document.getElementById('playPauseBtn').textContent = 'Pause';
+    closeModal();
+  }
+  function togglePlayAudio() {
+    if (bgAudio.paused) { bgAudio.play(); document.getElementById('playPauseBtn').textContent = 'Pause'; }
+    else { bgAudio.pause(); document.getElementById('playPauseBtn').textContent = 'Play'; }
+  }
+  function stopAudio() { bgAudio.pause(); document.getElementById('audioBar').style.display = 'none'; }
+  function copyText(id) { navigator.clipboard.writeText(document.getElementById(id).textContent); alert('Copied!'); }
+
+  function handleSearch(q) {
+    q = q.trim().toLowerCase();
+    if (!q) return;
+    if (q.includes('sabaq') || q.includes('tafsir') || q.includes('fatihah')) { openSubfolder('sacred', 'tafsir_lessons', 0); return; }
+    if (q.includes('arduino') || q.includes('esp32') || q.includes('lab')) { openSubfolder('academics', 'robotics_lab', 0); return; }
+    if (q.includes('robotics') || q.includes('pwm')) { openSubfolder('academics', 'robotics_lessons', 0); return; }
+    if (q.includes('haytham') || q.includes('optics')) { openSubfolder('library', 'haytham_book', 0); return; }
+    if (q.includes('bukhari') || q.includes('lughat')) { openSubfolder('sacred', 'bukhari', 0); return; }
+    const foundIdx = PILLARS.findIndex(p => p.title.toLowerCase().includes(q) || p.arabic.includes(q));
+    if (foundIdx !== -1) { goHome(); targetPos = foundIdx; }
+  }
+
+  if (localStorage.getItem('ku_theme') === 'day') toggleTheme();
+  initOrbitDOM();
+  updateOrbitLabels();
+  animateOrbit();
+  updateScholarRank();
+</script>
+</body>
+</html>
